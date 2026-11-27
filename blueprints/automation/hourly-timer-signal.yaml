@@ -1,0 +1,398 @@
+blueprint:
+  name: Hourly Time Signal
+  description: |
+    ### ⏰ Hourly Time Signal
+
+    **Version: 0.1.0**
+
+    Triggers every hour within the configured time window and weekdays, checks required entity conditions, and announces the current hour in the selected language through Alexa speakers with a sound effect.
+
+    ⚠️ Requires **Alexa Media Player** (spoken announcement) and **Alexa Devices** (sound effect). The sound is played only on speakers that are also present in Alexa Devices.
+  domain: automation
+  homeassistant:
+    min_version: 2025.7.0
+  author: Riccardo Fiorenza
+
+  input:
+    start_time:
+      name: Start Time
+      description: Start time of the active time window for announcements.
+      default: "09:00:00"
+      selector:
+        time:
+
+    end_time:
+      name: End Time
+      description: End time of the active time window for announcements.
+      default: "18:00:00"
+      selector:
+        time:
+
+    weekdays:
+      name: Days of the Week
+      description: Select the days of the week when the time signal is active.
+      default:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+        - sat
+        - sun
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+
+    sound:
+      name: Sound Effect
+      description: |
+        Select a sound effect to play before the time announcement.
+        🔕 No sound (or empty) for a time announcement without sound.
+        Played through the **Alexa Devices** integration, on the speakers that are also available there.
+      default: ""
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - label: "✈️ Aircraft Futuristic 10"
+              value: "futuristic_10"
+            - label: "📢 Air Horn 03"
+              value: "air_horn_03"
+            - label: "🐼 Baby Panda"
+              value: "med_system_alerts_minimals_panda_short"
+            - label: "🔔 Bell 02"
+              value: "bell_02"
+            - label: "🪀 Boing 01"
+              value: "boing_01"
+            - label: "🪀 Boing 03"
+              value: "boing_03"
+            - label: "📣 Buzzers Pistols 01"
+              value: "buzzers_pistols_01"
+            - label: "📷 Camera 01"
+              value: "camera_01"
+            - label: "🐱 Cat Meow 01"
+              value: "amzn_sfx_cat_meow_1x_01"
+            - label: "🎄 Christmas 05"
+              value: "christmas_05"
+            - label: "🔔 Church Bell 1x 02"
+              value: "amzn_sfx_church_bell_1x_02"
+            - label: "👏 Crowd Applause 01"
+              value: "amzn_sfx_crowd_applause_01"
+            - label: "🎉 Crowd Cheer 01"
+              value: "amzn_sfx_large_crowd_cheer_01"
+            - label: "🐶 Dog Med Bark 1x 02"
+              value: "amzn_sfx_dog_med_bark_1x_02"
+            - label: "🚪 Doorbell 01"
+              value: "amzn_sfx_doorbell_01"
+            - label: "🔔 Doorbell Chime 01"
+              value: "amzn_sfx_doorbell_chime_01"
+            - label: "🔔 Doorbell Chime 02"
+              value: "amzn_sfx_doorbell_chime_02"
+            - label: "🚀 Engines On 02"
+              value: "amzn_sfx_scifi_engines_on_02"
+            - label: "🐉 Friendly Dragon Short"
+              value: "med_system_alerts_minimal_dragon_short"
+            - label: "🦇 Halloween Bats"
+              value: "halloween_bats"
+            - label: "🚪 Halloween Creepy Door"
+              value: "horror_10"
+            - label: "🐦 Halloween Crows"
+              value: "halloween_crows"
+            - label: "👻 Halloween Ghost"
+              value: "holiday_halloween_ghost"
+            - label: "👣 Halloween Spooky Footsteps"
+              value: "halloween_footsteps"
+            - label: "🌬️ Halloween Wind"
+              value: "halloween_wind"
+            - label: "🐺 Halloween Wolf"
+              value: "halloween_wolf"
+            - label: "🦉 Happy Owl Short"
+              value: "med_system_alerts_minimal_owl_short"
+            - label: "🌌 Infinite Galaxy Short"
+              value: "med_system_alerts_minimals_galaxy_short"
+            - label: "🦁 Lion Roar 02"
+              value: "amzn_sfx_lion_roar_02"
+            - label: "🐯 Playful Tiger Short"
+              value: "med_system_alerts_minimals_tiger_short"
+            - label: "🔴 Red Alert 04"
+              value: "amzn_sfx_scifi_alarm_04"
+            - label: "🐓 Rooster Crow 01"
+              value: "amzn_sfx_rooster_crow_01"
+            - label: "🛡️ Shields Up 01"
+              value: "amzn_sfx_scifi_sheilds_up_01"
+            - label: "🚨 Siren 01"
+              value: "amzn_sfx_scifi_alarm_01"
+            - label: "🚪 Squeaky 12"
+              value: "squeaky_12"
+            - label: "✅ Success Generic 1-1"
+              value: "med_ui_success_generic_1-1"
+            - label: "🕰️ Ticking Clock 01"
+              value: "clock_01"
+            - label: "🎺 Trumpet Bugle 04"
+              value: "amzn_sfx_trumpet_bugle_04"
+            - label: "🌊 Underwater World Sonata"
+              value: "med_system_alerts_minimals_blue_wave_small"
+            - label: "🐺 Wolf Howl 02"
+              value: "amzn_sfx_wolf_howl_02"
+            - label: "⚡ Zap 01"
+              value: "zap_01"
+
+    announcement:
+      name: Announcement
+      description: |
+        Select a speech format based on language for the time announcement.
+        🔕 No announcement (or empty) for a time announcement without speech.
+        Spoken through the **Alexa Media Player** integration.
+      default: "none"
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - label: "🔕 No Announcement"
+              value: none
+            - label: "🇮🇹 Italian (Sono le X)"
+              value: it
+            - label: "🇬🇧 English (It is X o'clock)"
+              value: en
+            - label: "🇪🇸 Spanish (Son las X)"
+              value: es
+            - label: "🇫🇷 French (Il est X heures)"
+              value: fr
+            - label: "🇩🇪 German (Es ist X Uhr)"
+              value: de
+
+    voice:
+      name: Voice
+      description: |
+        Select the Alexa voice to use for the time announcements.
+        📢 Alexa default (or empty) for a time announce using the default Alexa voice.
+      default: "default"
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - label: "📢 Alexa default"
+              value: default
+            - label: "🇮🇹 Carla (Italian)"
+              value: Carla
+            - label: "🇮🇹 Giorgio (Italian)"
+              value: Giorgio
+            - label: "🇮🇹 Bianca (Italian - No Whisper)"
+              value: Bianca
+            - label: "🇺🇸 Matthew (English US)"
+              value: Matthew
+            - label: "🇺🇸 Salli (English US)"
+              value: Salli
+            - label: "🇺🇸 Joey (English US)"
+              value: Joey
+            - label: "🇺🇸 Kendra (English US)"
+              value: Kendra
+            - label: "🇺🇸 Joanna (English US)"
+              value: Joanna
+            - label: "🇬🇧 Amy (English UK)"
+              value: Amy
+            - label: "🇬🇧 Brian (English UK)"
+              value: Brian
+            - label: "🇬🇧 Emma (English UK)"
+              value: Emma
+            - label: "🇪🇸 Conchita (Spanish)"
+              value: Conchita
+            - label: "🇪🇸 Enrique (Spanish)"
+              value: Enrique
+            - label: "🇲🇽 Mia (Spanish MX)"
+              value: Mia
+            - label: "🇫🇷 Celine (French)"
+              value: Celine
+            - label: "🇫🇷 Lea (French)"
+              value: Lea
+            - label: "🇫🇷 Mathieu (French)"
+              value: Mathieu
+            - label: "🇩🇪 Marlene (German)"
+              value: Marlene
+            - label: "🇩🇪 Hans (German)"
+              value: Hans
+            - label: "🇩🇪 Vicki (German)"
+              value: Vicki
+
+    speakers:
+      name: Speaker devices
+      description: |
+        Select the **Alexa Media Player** speakers that will receive the time signal.
+        - The spoken announcement is sent to the selected speakers through **Alexa Media Player**.
+        - The sound effect is played through **Alexa Devices**: the matching device is found automatically, so the same speaker must also be available in the **Alexa Devices** integration. Otherwise the sound is skipped and only the announcement is played.
+      default: []
+      selector:
+        entity:
+          filter:
+            - domain: media_player
+              integration: alexa_media
+          multiple: true
+
+    require_on:
+      name: Required entities ON
+      description: Send only when every selected entity is ON.
+      default: []
+      selector:
+        entity:
+          filter:
+            - domain:
+                - input_boolean
+                - binary_sensor
+                - switch
+          multiple: true
+
+    require_off:
+      name: Required entities OFF
+      description: Send only when every selected entity is OFF.
+      default: []
+      selector:
+        entity:
+          filter:
+            - domain:
+                - input_boolean
+                - binary_sensor
+                - switch
+          multiple: true
+
+variables:
+  configured_start_time: !input start_time
+  configured_end_time: !input end_time
+
+triggers:
+  - trigger: time_pattern
+    minutes: "0"
+
+conditions:
+  - condition: template
+    alias: Check Inclusive Time Window
+    value_template: >-
+      {% set now_time = now().strftime('%H:%M:%S') %}
+      {% if configured_start_time <= configured_end_time %}
+        {{ configured_start_time <= now_time <= configured_end_time }}
+      {% else %}
+        {{ now_time >= configured_start_time or now_time <= configured_end_time }}
+      {% endif %}
+
+  - condition: time
+    weekday: !input weekdays
+
+actions:
+  - variables:
+      required_on_entities: !input require_on
+      required_off_entities: !input require_off
+      selected_speakers: !input speakers
+      sound_effect: !input sound
+      announcement: !input announcement
+      voice: !input voice
+
+  - condition: template
+    alias: Check Required ON and OFF Conditions
+    value_template: >-
+      {% set required_on_ok =
+        (
+          expand(required_on_entities)
+          | selectattr('state', 'eq', 'on')
+          | list
+          | count
+        ) == (required_on_entities | count)
+      %}
+      {% set required_off_ok =
+        (
+          expand(required_off_entities)
+          | selectattr('state', 'eq', 'off')
+          | list
+          | count
+        ) == (required_off_entities | count)
+      %}
+      {{ required_on_ok and required_off_ok }}
+
+  - variables:
+      native_entities: "{{ integration_entities('alexa_devices') }}"
+      message: >-
+        {% set h = now().hour %}
+        {% if announcement == 'it' %}
+          {% set speech = "Sono le " ~ h ~ "." %}
+        {% elif announcement == 'en' %}
+          {% set speech = "It is " ~ h ~ " o'clock." %}
+        {% elif announcement == 'es' %}
+          {% set speech = "Es la una." if h == 1 else "Son las " ~ h ~ "." %}
+        {% elif announcement == 'fr' %}
+          {% set speech = "Il est une heure." if h == 1 else "Il est " ~ h ~ " heures." %}
+        {% elif announcement == 'de' %}
+          {% set speech = "Es ist 1 Uhr." if h == 1 else "Es ist " ~ h ~ " Uhr." %}
+        {% endif %}
+        {% if announcement != 'none' %}
+          {{ ('<voice name="' ~ voice ~ '">' ~ speech ~ '</voice>') if voice | default('', true) not in ['', 'default'] else speech }}
+        {% endif %}
+      speaker_sound_devices: >-
+        {% set ns = namespace(ids=[]) %}
+
+        {# Keep one entry per selected speaker so repeat.index stays aligned #}
+        {% for speaker in selected_speakers %}
+          {% set matched_device = namespace(id='') %}
+          {% set amp_device = device_id(speaker) %}
+          {% if amp_device %}
+            {% set serial = device_attr(amp_device, 'serial_number') %}
+            {% if serial %}
+              {% for entity in native_entities %}
+                {% set native_device = device_id(entity) %}
+                {% if native_device and device_attr(native_device, 'serial_number') == serial and not matched_device.id %}
+                  {% set matched_device.id = native_device %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endif %}
+          {% set ns.ids = ns.ids + [matched_device.id] %}
+        {% endfor %}
+
+        {{ ns.ids }}
+
+  - repeat:
+      for_each: "{{ selected_speakers }}"
+      sequence:
+        - if:
+            - condition: template
+              value_template: >-
+                {{ sound_effect != '' and speaker_sound_devices[repeat.index - 1] != '' }}
+          then:
+            - action: alexa_devices.send_sound
+              alias: Play Sound via Alexa Devices
+              continue_on_error: true
+              data:
+                device_id: >-
+                  {{ speaker_sound_devices[repeat.index - 1] }}
+                sound: "{{ sound_effect }}"
+            - delay:
+                seconds: 0
+
+        - if:
+            - condition: template
+              value_template: "{{ message | trim != '' }}"
+          then:
+            - action: notify.alexa_media
+              alias: Announce Time via Alexa Media Player
+              continue_on_error: true
+              data:
+                target:
+                  - "{{ repeat.item }}"
+                message: "{{ message }}"
+                data:
+                  type: tts
+                  method: speak
+
+mode: single
