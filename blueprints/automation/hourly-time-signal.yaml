@@ -3,7 +3,7 @@ blueprint:
   description: |
     ### ⏰ Hourly Time Signal
 
-    **Version: 0.1.0**
+    **Version: 0.1.1**
 
     Triggers every hour within the configured time window and weekdays, checks required entity conditions, and announces the current hour in the selected language through Alexa speakers with a sound effect.
 

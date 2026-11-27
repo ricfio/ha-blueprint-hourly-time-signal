@@ -25,26 +25,26 @@ The start and end times are both inclusive. For example, a window from `09:00` t
 Import the blueprint directly into Home Assistant using this URL:
 
 ```text
-https://raw.githubusercontent.com/ricfio/ha-blueprint-hourly-time-signal/main/blueprints/automation/hourly-timer-signal.yaml
+https://raw.githubusercontent.com/ricfio/ha-blueprint-hourly-time-signal/main/blueprints/automation/hourly-time-signal.yaml
 ```
 
 In Home Assistant:
 
 1. Open **Settings → Automations & scenes → Blueprints**.
 2. Select **Import Blueprint**.
-3. Paste the raw URL of `hourly-timer-signal.yaml`.
+3. Paste the raw URL of `hourly-time-signal.yaml`.
 4. Confirm the import.
 
 Alternatively, use the **Import Blueprint** button below:
 
-[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fricfio%2Fha-blueprint-hourly-time-signal%2Fmain%2Fblueprints%2Fautomation%2Fhourly-timer-signal.yaml)
+[![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fricfio%2Fha-blueprint-hourly-time-signal%2Fmain%2Fblueprints%2Fautomation%2Fhourly-time-signal.yaml)
 
 ### Install manually
 
 Copy the blueprint file to:
 
 ```text
-config/blueprints/automation/<your_namespace>/hourly-timer-signal.yaml
+config/blueprints/automation/<your_namespace>/hourly-time-signal.yaml
 ```
 
 Reload automations or restart Home Assistant if the blueprint does not appear immediately.
@@ -87,7 +87,7 @@ Normal windows such as `09:00` to `18:00` run from the start hour through the en
 
 ## Version
 
-Current release: **0.1.0**.
+Current release: **0.1.1**.
 
 Project repository: [ricfio/ha-blueprint-hourly-time-signal](https://github.com/ricfio/ha-blueprint-hourly-time-signal).
 
